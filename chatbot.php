@@ -1,6 +1,6 @@
 <?php
 /**
- * AcoBot — AI Chat Backend (Google Gemini)
+ * AcoBot — AI Chat Backend (Acodax Intelligence Gateway, OpenAI-compatible)
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -22,9 +22,10 @@ if (file_exists($envFile)) {
 }
 
 // ── Config ──────────────────────────────────────────────────────
-$API_KEY = $env['GEMINI_API_KEY'] ?? '';
-$MODEL   = 'gemini-2.5-flash';
-$URL     = "https://generativelanguage.googleapis.com/v1beta/models/{$MODEL}:generateContent?key={$API_KEY}";
+$API_KEY  = $env['ACODAX_AI_KEY'] ?? '';
+$MODEL    = 'acodax-intelligence-lite';
+$BASE_URL = 'https://ai-gw.acodax.ai/v1';
+$URL      = "{$BASE_URL}/chat/completions";
 $TO_EMAIL = 'navas@directaxistech.com';
 
 // ══════════════════════════════════════════════════════════════════
@@ -185,33 +186,55 @@ if (empty($messages)) {
     exit;
 }
 
-// ── Convert to Gemini format ─────────────────────────────────────
-$geminiMessages = [];
+// ── Build OpenAI-format messages ─────────────────────────────────
+// The gateway speaks the OpenAI dialect: a single messages array with a
+// leading system message. Incoming roles are already user/assistant.
+$chatMessages = [['role' => 'system', 'content' => $SYSTEM]];
 foreach ($messages as $m) {
-    $geminiMessages[] = [
-        'role'  => $m['role'] === 'assistant' ? 'model' : 'user',
-        'parts' => [['text' => $m['content']]]
+    $chatMessages[] = [
+        'role'    => $m['role'] === 'assistant' ? 'assistant' : 'user',
+        'content' => $m['content']
     ];
 }
 
 $payload = [
-    'system_instruction' => ['parts' => [['text' => $SYSTEM]]],
-    'contents'           => $geminiMessages,
-    'generationConfig'   => ['maxOutputTokens' => 512, 'temperature' => 0.7]
+    'model'           => $MODEL,
+    'messages'        => $chatMessages,
+    'temperature'     => 0.7,
+    'max_tokens'      => 512,
+    // JSON mode — the reply's content is guaranteed-parseable JSON.
+    'response_format' => ['type' => 'json_object']
 ];
 
-// ── Call Gemini ──────────────────────────────────────────────────
-$ch = curl_init($URL);
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => json_encode($payload),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT        => 30,
-    CURLOPT_HTTPHEADER     => ['Content-Type: application/json']
-]);
-$raw      = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-@curl_close($ch);
+// ── Call the Acodax Intelligence gateway ─────────────────────────
+// Retry transient failures (429 / 5xx) with exponential backoff, per the
+// gateway's recommended client settings. Never retry 400 / 401.
+$raw      = false;
+$httpCode = 0;
+$delays   = [1, 2, 4]; // seconds before retry attempts 2, 3, 4
+for ($attempt = 0; $attempt <= count($delays); $attempt++) {
+    $ch = curl_init($URL);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode($payload),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 60,
+        CURLOPT_HTTPHEADER     => [
+            'Content-Type: application/json',
+            'Authorization: Bearer ' . $API_KEY
+        ]
+    ]);
+    $raw      = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    @curl_close($ch);
+
+    // Success, or a non-retryable client error — stop.
+    if ($raw !== false && $httpCode === 200) break;
+    if ($httpCode === 400 || $httpCode === 401) break;
+
+    // Transient (429 / 5xx / network) — back off and retry if attempts remain.
+    if ($attempt < count($delays)) sleep($delays[$attempt]);
+}
 
 if ($raw === false || $httpCode !== 200) {
     echo json_encode(['reply'=>"Sorry, connection issue. Please try again!",
@@ -220,7 +243,7 @@ if ($raw === false || $httpCode !== 200) {
 }
 
 $result = json_decode($raw, true);
-$text   = $result['candidates'][0]['content']['parts'][0]['text'] ?? '';
+$text   = $result['choices'][0]['message']['content'] ?? '';
 $text   = preg_replace('/^```(?:json)?\s*/i', '', trim($text));
 $text   = preg_replace('/\s*```$/', '', $text);
 
