@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Common ERP Implementation Mistakes to Avoid | Acodax</title>
+<meta name="description" content="Implementing an ERP system is a major step for any business. When done right, ERP improves efficiency, visibility, and control. But when…"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<link rel="canonical" href="https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html"/>
+<link rel="alternate" hreflang="en" href="https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html"/>
+<link rel="alternate" hreflang="x-default" href="https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html"/>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#080c18" media="(prefers-color-scheme: dark)"/>
+<meta name="geo.region" content="AE-DU"/><meta name="geo.placename" content="Dubai"/>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icon-32.png"/>
+<link rel="apple-touch-icon" href="../assets/images/icon-180.png"/>
+<link rel="manifest" href="../site.webmanifest"/>
+<meta property="og:site_name" content="Acodax"/>
+<meta property="og:locale" content="en_AE"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Common ERP Implementation Mistakes to Avoid | Acodax"/>
+<meta property="og:description" content="Implementing an ERP system is a major step for any business. When done right, ERP improves efficiency, visibility, and control. But when…"/>
+<meta property="og:url" content="https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html"/>
+<meta property="og:image" content="https://acodax.com/assets/images/web/erp-mistakes.webp"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Common ERP Implementation Mistakes to Avoid | Acodax"/>
+<meta name="twitter:description" content="Implementing an ERP system is a major step for any business. When done right, ERP improves efficiency, visibility, and control. But when…"/>
+<meta name="twitter:image" content="https://acodax.com/assets/images/web/erp-mistakes.webp"/>
+<script>try{var t=localStorage.getItem('acx-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/site.css?v=4"/>
+<style>
+.crumbs{padding:0}
+.post-head{padding:56px 0 32px}
+.post-head .inner{max-width:740px;margin:0 auto}
+.post-head h1{font-size:clamp(2rem,4.4vw,3.1rem);max-width:860px;margin:.75rem 0 1rem}
+.post-head .lead{max-width:760px}
+.post-hero{max-width:980px;margin:0 auto 48px}
+.post-hero img{width:100%;border-radius:var(--radius-lg);border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;background:var(--bg-sunk)}
+.post-foot{max-width:740px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.feature-post{display:grid;grid-template-columns:1.2fr 1fr;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--surface);overflow:hidden;margin-bottom:28px;transition:box-shadow .2s,border-color .2s}
+.feature-post:hover{box-shadow:var(--shadow);border-color:var(--line-strong)}
+.feature-post img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10;background:var(--bg-sunk)}
+.feature-post .body{padding:36px;display:flex;flex-direction:column;justify-content:center;gap:.75rem}
+.feature-post h2{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.feature-post p{color:var(--text-2);margin:0}
+@media (max-width:820px){.feature-post{grid-template-columns:1fr}.feature-post .body{padding:24px}}
+.post-card[hidden],.feature-post[hidden]{display:none}
+</style><meta property="article:published_time" content="2026-01-24"/>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://acodax.com/#organization",
+   "name": "Acodax",
+   "legalName": "Direct Axis Technology LLC",
+   "url": "https://acodax.com/",
+   "logo": "https://acodax.com/assets/images/acodax-logo.png",
+   "email": "info@acodax.com",
+   "telephone": "+971588264083",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Al Qusais Plaza Building, Damascus Street, Al Qusais Industrial Area 2",
+    "addressLocality": "Dubai",
+    "addressCountry": "AE"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+971588264083",
+    "contactType": "sales",
+    "areaServed": [
+     "AE",
+     "SA",
+     "OM",
+     "BH",
+     "KW",
+     "QA"
+    ],
+    "availableLanguage": [
+     "English",
+     "Arabic"
+    ]
+   },
+   "sameAs": [
+    "https://www.facebook.com/people/Acodax-Technologies/61578203908048/",
+    "https://www.instagram.com/acodax/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://acodax.com/#website",
+   "url": "https://acodax.com/",
+   "name": "Acodax",
+   "publisher": {
+    "@id": "https://acodax.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html#article",
+   "headline": "Common ERP Implementation Mistakes and How to Avoid Them",
+   "description": "Implementing an ERP system is a major step for any business. When done right, ERP improves efficiency, visibility, and control. But when…",
+   "datePublished": "2026-01-24",
+   "dateModified": "2026-01-24",
+   "image": "https://acodax.com/assets/images/web/erp-mistakes.webp",
+   "author": {
+    "@id": "https://acodax.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://acodax.com/#organization"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html"
+   },
+   "articleSection": "ERP",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://acodax.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://acodax.com/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Common ERP Implementation Mistakes and How to Avoid Them",
+     "item": "https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">Aira, your AI business assistant, is now included from the Professional plan. <a href="../aira.html">See what it can do</a></div>
+<header class="nav" role="banner">
+ <div class="container nav-inner">
+  <a class="logo" href="../index.html" aria-label="Acodax home">
+   <img class="logo-light" src="../assets/images/acodax-logo.png" alt="Acodax" width="122" height="28"/>
+   <img class="logo-dark" src="../assets/images/acodax-logo-white.png" alt="" width="122" height="28"/>
+  </a>
+  <nav aria-label="Main">
+   <ul class="nav-menu">
+    <li><button class="nav-link" type="button" data-mega aria-expanded="false" aria-controls="mega-product">Product<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="mega-product" style="--cols:4"><div class="mega-grid"><div><h4>Run the business</h4><a href="../modules.html#finance"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h6M8 11h6"/></svg></span><span><b>Finance & Accounting</b><span>Books that close themselves. VAT-ready from day one.</span></span></a><a href="../modules.html#sales"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><b>Sales</b><span>Quote to cash, without the copy-paste.</span></span></a><a href="../modules.html#purchase"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/></svg></span><span><b>Purchase</b><span>Buy smarter. Pay on time.</span></span></a><a href="../modules.html#inventory"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span><b>Inventory</b><span>Know every unit, in every warehouse.</span></span></a></div><div><h4>Customers & compliance</h4><a href="../modules.html#crm"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span><b>CRM</b><span>Every lead, deal and ticket in one pipeline.</span></span></a><a href="../modules.html#e-invoicing"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7L16 1l-3 2-3-2-3 2-3-2Z" transform="translate(0 .5)"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>E-Invoicing</b><span>ZATCA Phase 2 and UAE e-invoicing, built in.</span></span></a></div><div><h4>People & projects</h4><a href="../modules.html#hr-payroll"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg></span><span><b>HR & Payroll</b><span>Hire, pay and manage people, the Gulf way.</span></span></a><a href="../modules.html#project-tracker"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v10"/></svg></span><span><b>Project Tracker</b><span>Projects, sprints and time, tied to the books.</span></span></a></div><div><h4>Industry suites</h4><a href="../modules.html#manufacturing"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20V9l6 4V9l6 4V4h4l2 16H2Z"/><path d="M7 17h2M12 17h2"/></svg></span><span><b>Manufacturing</b><span>From bill of materials to finished goods.</span></span></a><a href="../modules.html#property"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span><span><b>Property Management</b><span>Leases, rent and tenants without the spreadsheets.</span></span></a><a href="../modules.html#garage"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5ZM5 12h14"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span><span><b>Garage</b><span>Run the workshop from check-in to invoice.</span></span></a><a href="../modules.html#facility"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span><b>Facility Management</b><span>Sites, inspections, quotes and scheduled visits.</span></span></a></div><div><h4>Insight & control</h4><a href="../modules.html#fixed-assets"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 20 7H4l8-5Z"/></svg></span><span><b>Fixed Assets</b><span>Every asset, its value and its upkeep.</span></span></a><a href="../modules.html#risk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span><span><b>Risk Analysis</b><span>See trouble before it shows up in the bank.</span></span></a><a href="../modules.html#collections"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/></svg></span><span><b>Collection Co-Pilot</b><span>Get paid faster, politely.</span></span></a><a href="../modules.html#bi"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span><span><b>Business Intelligence</b><span>Dashboards your board will actually read.</span></span></a></div></div><div class="mega-foot"><span>19 apps on one platform, with Aira across all of them.</span><a class="link" href="../modules.html">See all modules <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></li>
+    <li><a class="nav-link" href="../aira.html">Aira AI</a></li>
+    <li><button class="nav-link" type="button" data-mega aria-expanded="false" aria-controls="mega-ind">Industries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="mega-ind" style="--cols:2"><div class="mega-grid"><a href="../erp-for-general-business.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></span><span><b>General trading & business</b><span>Trading, wholesale, import/export</span></span></a><a href="../erp-for-manufacturing.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20V9l6 4V9l6 4V4h4l2 16H2Z"/><path d="M7 17h2M12 17h2"/></svg></span><span><b>Manufacturing</b><span>Production, BOM & assembly</span></span></a><a href="../erp-for-construction-company.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9M17.6 15 22 10.6M20 12.5 11.5 4l-1-1 3-1 6.5 6.5"/></svg></span><span><b>Construction</b><span>Contractors & project builders</span></span></a><a href="../erp-for-contracting.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20v2H2zM4 18v-3a8 8 0 0 1 16 0v3"/><path d="M10 7V4h4v3"/></svg></span><span><b>Contracting</b><span>MEP, civil & service contractors</span></span></a><a href="../erp-for-fitout-company.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg></span><span><b>Fit-out & interiors</b><span>Interior & joinery firms</span></span></a><a href="../erp-for-auto-spare-parts.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5ZM5 12h14"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span><span><b>Vehicle spare parts</b><span>Auto parts traders & distributors</span></span></a><a href="../index.html#industries"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><span><b>All industries</b><span>Retail, F&amp;B, healthcare, real estate and more</span></span></a></div></div></li>
+    <li><a class="nav-link" href="../pricing.html">Pricing</a></li>
+    <li><button class="nav-link" type="button" data-mega aria-expanded="false" aria-controls="mega-tools">Free tools<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="mega-tools" style="--cols:2"><div class="mega-grid"><a href="../tools/invoice-generator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7L16 1l-3 2-3-2-3 2-3-2Z" transform="translate(0 .5)"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Invoice generator</b><span>VAT invoices with your logo, as PDF</span></span></a><a href="../tools/quotation-generator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b>Quotation generator</b><span>Professional quotes in minutes</span></span></a><a href="../tools/receipt-generator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><span><b>Receipt generator</b><span>Payment receipts, ready to send</span></span></a><a href="../tools/purchase-order-generator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/></svg></span><span><b>Purchase order generator</b><span>POs your suppliers understand</span></span></a><a href="../tools/payslip-generator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg></span><span><b>Payslip generator</b><span>UAE-style payslips as PDF</span></span></a><a href="../tools/vat-calculator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/></svg></span><span><b>UAE VAT calculator</b><span>Add or remove 5% VAT instantly</span></span></a><a href="../tools/gratuity-calculator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>UAE gratuity calculator</b><span>End-of-service under the 2021 law</span></span></a><a href="../tools/corporate-tax-calculator/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 20 7H4l8-5Z"/></svg></span><span><b>UAE corporate tax calculator</b><span>9% Corporate Tax estimate</span></span></a></div><div class="mega-foot"><span>Free, no sign-up. Your data stays in your browser.</span><a class="link" href="../tools/">All free tools <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></li>
+    <li><button class="nav-link active" type="button" data-mega aria-expanded="false" aria-controls="mega-res">Resources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="mega-res" style="--cols:2"><div class="mega-grid"><a href="../blog.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b>Blog</b><span>Guides on VAT, e-invoicing and ERP</span></span></a><a href="../features.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><span><b>Platform features</b><span>Gulf compliance, mobile, integrations</span></span></a><a href="../security.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Security & trust</b><span>How we keep your data yours</span></span></a><a href="../partner.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7 .9L21 7.5M3 7.5l5 5M2 12l5.5 5.5a1 1 0 1 0 3-3"/></svg></span><span><b>Partner program</b><span>Resell or implement Acodax</span></span></a></div></div></li>
+    <li><a class="nav-link" href="../contact.html">Contact</a></li>
+   </ul>
+  </nav>
+  <div class="nav-actions">
+   <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+   <a class="btn btn-ghost hide-m" href="https://app.acodax.com/login">Log in</a>
+   <a class="btn btn-primary hide-m" href="https://app.acodax.com/register?utm_source=website&amp;utm_medium=nav&amp;utm_campaign=free_trial">Start free trial</a>
+   <button class="menu-btn" type="button" data-drawer-open aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+ </div>
+</header>
+<div class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="Menu">
+ <div class="drawer-bg" data-drawer-close></div>
+ <div class="drawer-panel">
+  <div class="drawer-top"><a class="logo" href="../index.html"><img class="logo-light" src="../assets/images/acodax-logo.png" alt="Acodax" width="122" height="28"/><img class="logo-dark" src="../assets/images/acodax-logo-white.png" alt="" width="122" height="28"/></a>
+  <button class="menu-btn" type="button" data-drawer-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <details><summary>Product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="../modules.html">All modules</a><a href="../modules.html#finance">Finance & Accounting</a><a href="../modules.html#sales">Sales</a><a href="../modules.html#purchase">Purchase</a><a href="../modules.html#inventory">Inventory</a><a href="../modules.html#automation">Automation</a><a href="../modules.html#crm">CRM</a><a href="../modules.html#e-invoicing">E-Invoicing</a><a href="../modules.html#hr-payroll">HR & Payroll</a><a href="../modules.html#project-tracker">Project Tracker</a><a href="../modules.html#manufacturing">Manufacturing</a><a href="../modules.html#property">Property Management</a><a href="../modules.html#garage">Garage</a><a href="../modules.html#facility">Facility Management</a><a href="../modules.html#workers">Workers Management</a><a href="../modules.html#pos">Point of Sale</a><a href="../modules.html#fixed-assets">Fixed Assets</a><a href="../modules.html#risk">Risk Analysis</a><a href="../modules.html#collections">Collection Co-Pilot</a><a href="../modules.html#bi">Business Intelligence</a></details>
+  <a class="dl" href="../aira.html">Aira AI</a>
+  <details><summary>Industries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="../erp-for-general-business.html">General trading & business</a><a href="../erp-for-manufacturing.html">Manufacturing</a><a href="../erp-for-construction-company.html">Construction</a><a href="../erp-for-contracting.html">Contracting</a><a href="../erp-for-fitout-company.html">Fit-out & interiors</a><a href="../erp-for-auto-spare-parts.html">Vehicle spare parts</a></details>
+  <a class="dl" href="../pricing.html">Pricing</a>
+  <details><summary>Free tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="../tools/">All free tools</a><a href="../tools/invoice-generator/">Invoice generator</a><a href="../tools/quotation-generator/">Quotation generator</a><a href="../tools/receipt-generator/">Receipt generator</a><a href="../tools/purchase-order-generator/">Purchase order generator</a><a href="../tools/payslip-generator/">Payslip generator</a><a href="../tools/vat-calculator/">UAE VAT calculator</a><a href="../tools/gratuity-calculator/">UAE gratuity calculator</a><a href="../tools/corporate-tax-calculator/">UAE corporate tax calculator</a></details>
+  <a class="dl" href="../features.html">Features</a>
+  <a class="dl" href="../security.html">Security</a>
+  <a class="dl" href="../blog.html">Blog</a>
+  <a class="dl" href="../partner.html">Partners</a>
+  <a class="dl" href="../contact.html">Contact</a>
+  <a class="btn btn-primary btn-lg" href="https://app.acodax.com/register?utm_source=website&amp;utm_medium=nav_mobile&amp;utm_campaign=free_trial">Start free trial</a>
+  <a class="btn btn-secondary btn-lg" href="https://app.acodax.com/login">Log in</a>
+ </div>
+</div>
+<main id="main">
+
+<article>
+ <header class="post-head"><div class="container"><div class="inner">
+  <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li aria-current="page">Common ERP Implementation Mistakes and How to Avoid Them</li></ol></nav>
+  <div class="meta"><span class="tag">ERP</span><time datetime="2026-01-24">24 Jan 2026</time><span>3 min read</span></div>
+  <h1>Common ERP Implementation Mistakes and How to Avoid Them</h1>
+  <p class="lead">Implementing an ERP system is a major step for any business. When done right, ERP improves efficiency, visibility, and control. But when…</p>
+ </div></div></header>
+ <div class="container">
+  <figure class="post-hero"><img src="../assets/images/web/erp-mistakes.webp" alt="Common ERP Implementation Mistakes and How to Avoid Them" width="1200" height="675" fetchpriority="high"/></figure>
+  <div class="prose"><p>Implementing an ERP system is a major step for any business. When done right, ERP improves efficiency, visibility, and control. But when implemented poorly, it can lead to delays, cost overruns, user frustration, and even project failure.</p><p>Many ERP problems don’t come from the software itself—but from common mistakes made during implementation. Understanding these mistakes in advance can save time, money, and stress.</p><h2>Common ERP Implementation Mistakes</h2><h2>1. Lack of Clear Business Requirements</h2><p>One of the biggest mistakes is starting ERP implementation without clearly defining business needs.</p><p>How to avoid it:Before implementation, clearly document workflows, pain points, and expectations. Involve finance, sales, inventory, HR, and management in requirement discussions.</p><h2>2. Choosing the Wrong ERP Solution</h2><p>Not all ERP systems are suitable for every business.</p><p>How to avoid it:Choose an ERP that fits your business size, industry, and growth plans. Modular and scalable ERP systems are ideal for growing businesses.</p><h2>3. Poor Data Migration</h2><p>Incorrect or incomplete data migration creates long-term problems.</p><p>How to avoid it:Clean and verify data before migration. Test data thoroughly and validate reports before going live.</p><h2>4. Ignoring User Training</h2><p>ERP success depends heavily on user adoption.</p><p>How to avoid it:Provide proper training for all users based on their roles. Simple manuals, demo sessions, and post-go-live support are essential.</p><h2>5. No Clear Implementation Plan</h2><p>Many ERP projects fail due to poor planning.</p><p>How to avoid it:Create a clear implementation roadmap with milestones, responsibilities, and realistic timelines.</p><h2>6. Customizing Too Much, Too Early</h2><p>Excessive customization increases complexity and cost.</p><p>How to avoid it:Start with standard processes. Customize only where business-critical gaps exist, and only after system stabilization.</p><h2>7. Not Testing Before Go-Live</h2><p>Skipping testing leads to operational disruptions.</p><p>How to avoid it:Perform end-to-end testing with real-life scenarios. Involve actual users during testing.</p><h2>8. Treating ERP as an IT Project Only</h2><p>ERP is a business transformation, not just a software installation.</p><p>How to avoid it:Ensure management involvement throughout the project. ERP should align with business objectives, not just technical requirements.</p><h2>How ACODAX Ensures Successful ERP Implementation</h2><p>ACODAX ERP is designed with simplicity, flexibility, and business practicality in mind.</p><p>With ACODAX, you get:</p><p>This ensures smoother adoption and long-term success.</p><h2>Final Thoughts</h2><p>ERP implementation success depends more on planning, people, and processes than on technology alone. By avoiding common mistakes and choosing the right implementation partner, businesses can unlock the true value of ERP.</p><p>If you are planning to implement or upgrade an ERP system, a structured and practical approach—supported by a reliable solution like ACODAX—can make all the difference.</p><p>👉 *Talk to our team to ensure a smooth and successful ERP implemen</p></div>
+  <div class="post-foot"><a class="link" href="../blog.html">&larr; All articles</a>
+   <a class="btn btn-primary" href="https://app.acodax.com/register?utm_source=website&amp;utm_medium=blog_post&amp;utm_campaign=free_trial">Try Acodax free <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ </div>
+</article>
+<section class="section-sm"><div class="container">
+ <div class="flex between items-center wrap gap-2 mb-4"><h2 style="font-size:1.6rem">Related articles</h2><a class="link" href="../blog.html">View all <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <div class="grid g3"><a class="post-card" href="../blog/transform-purchase-invoice-entry-with-acodax-smart-invoice-entry.html" data-cat="ai"><img src="../assets/images/web/smart-invoice-entry.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"/><div class="body"><div class="meta"><span class="tag">AI</span><time datetime="2026-06-10">10 Jun 2026</time><span>5 min read</span></div><h3>Transform Purchase Invoice Entry with ACODAX Smart Invoice Entry</h3><p>Processing supplier invoices is one of the most time-consuming tasks in any finance department. With ACODAX Smart Invoice Entry, simply upload and let AI do the rest.</p></div></a><a class="post-card" href="../blog/why-smes-in-uae-are-moving-to-cloud-erp-systems.html" data-cat="operations"><img src="../assets/images/web/cloud-erp-sme.webp" alt="" width="1200" height="780" loading="lazy" decoding="async"/><div class="body"><div class="meta"><span class="tag">Operations</span><time datetime="2026-01-24">24 Jan 2026</time><span>3 min read</span></div><h3>Why SMEs in UAE Are Moving to Cloud ERP Systems</h3><p>Across the UAE, small and medium-sized enterprises (SMEs) are rapidly shifting from traditional, on-premise software to cloud-based ERP systems. This change is not driven by hype—it is driven by…</p></div></a><a class="post-card" href="../blog/how-erp-helps-trading-businesses-manage-inventory.html" data-cat="operations"><img src="../assets/images/web/inventory-warehouse.webp" alt="" width="1200" height="798" loading="lazy" decoding="async"/><div class="body"><div class="meta"><span class="tag">Operations</span><time datetime="2026-01-24">24 Jan 2026</time><span>3 min read</span></div><h3>How ERP Helps Trading Businesses Manage Inventory</h3><p>Inventory is the heart of any trading business. Too much stock blocks cash flow, too little stock leads to lost sales, and incorrect stock data…</p></div></a></div>
+</div></section>
+<section class="cta cta-full"><div class="container reveal">
+ <h2>Ready to run your business on Acodax?</h2><p class="lead">Start your 14-day free trial. No credit card, no installation, and your books are ready on day one.</p>
+ <form class="trial-form" data-trial="blog_post" action="https://app.acodax.com/register" method="get">
+ <label class="sr-only" for="co-blog_post">Your company name</label>
+ <input id="co-blog_post" name="company" type="text" placeholder="Your company name" autocomplete="organization"/>
+ <input type="hidden" name="utm_source" value="website"/><input type="hidden" name="utm_medium" value="blog_post"/>
+ <button class="btn btn-primary" type="submit">Start free trial <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+<div class="trial-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>14-day free trial</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No credit card</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ready in minutes</span></div>
+ <p class="mt-3 small"><a class="link" href="../contact.html">Rolling out to a larger team? Talk to sales <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</div></section>
+
+</main>
+<footer class="footer" role="contentinfo">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="about">
+    <a class="logo" href="../index.html"><img class="logo-light" src="../assets/images/acodax-logo.png" alt="Acodax" width="122" height="28" loading="lazy"/><img class="logo-dark" src="../assets/images/acodax-logo-white.png" alt="" width="122" height="28" loading="lazy"/></a>
+    <p>The AI-powered cloud ERP for growing businesses in the UAE, Saudi Arabia and across the GCC.</p>
+    <div class="contact">
+     <a href="tel:+971588264083"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>+971 58 826 4083</a>
+     <a href="mailto:info@acodax.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>info@acodax.com</a>
+     <a href="https://wa.me/971588264083" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 7.7 19.5L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2L9 9.5Z"/></svg>WhatsApp us</a>
+    </div>
+    <div class="flags" aria-label="Countries supported"><span>AE</span><span>SA</span><span>OM</span><span>BH</span><span>KW</span><span>QA</span></div>
+   </div>
+   <div><h4>Product</h4><ul><li><a href="../modules.html">All modules</a></li><li><a href="../aira.html">Aira AI assistant</a></li><li><a href="../features.html">Features</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../security.html">Security</a></li><li><a href="https://app.acodax.com/login">Log in</a></li></ul></div>
+   <div><h4>Apps</h4><ul><li><a href="../modules.html#finance">Accounting & VAT</a></li><li><a href="../modules.html#inventory">Inventory</a></li><li><a href="../modules.html#crm">CRM</a></li><li><a href="../modules.html#hr-payroll">HR & WPS payroll</a></li><li><a href="../modules.html#e-invoicing">E-invoicing</a></li><li><a href="../modules.html#pos">Point of Sale</a></li></ul></div>
+   <div><h4>Industries</h4><ul><li><a href="../erp-for-general-business.html">General trading & business</a></li><li><a href="../erp-for-manufacturing.html">Manufacturing</a></li><li><a href="../erp-for-construction-company.html">Construction</a></li><li><a href="../erp-for-contracting.html">Contracting</a></li><li><a href="../erp-for-fitout-company.html">Fit-out & interiors</a></li><li><a href="../erp-for-auto-spare-parts.html">Vehicle spare parts</a></li></ul></div>
+   <div><h4>Free tools</h4><ul><li><a href="../tools/invoice-generator/">Invoice generator</a></li><li><a href="../tools/quotation-generator/">Quotation generator</a></li><li><a href="../tools/receipt-generator/">Receipt generator</a></li><li><a href="../tools/purchase-order-generator/">Purchase order generator</a></li><li><a href="../tools/payslip-generator/">Payslip generator</a></li><li><a href="../tools/vat-calculator/">UAE VAT calculator</a></li><li><a href="../tools/">All free tools</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="../contact.html">Contact sales</a></li><li><a href="../partner.html">Partner program</a></li><li><a href="../blog.html">Blog</a></li><li><a href="https://app.acodax.com/register?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=free_trial">Start free trial</a></li></ul></div>
+  </div>
+  <nav class="footer-locs" aria-label="ERP software by emirate"><b>ERP software in the UAE:</b><a href="../erp-software-dubai.html">Dubai</a> <a href="../erp-software-abu-dhabi.html">Abu Dhabi</a> <a href="../erp-software-sharjah.html">Sharjah</a> <a href="../erp-software-ajman.html">Ajman</a> <a href="../erp-software-ras-al-khaimah.html">Ras Al Khaimah</a></nav>
+  <div class="footer-bottom">
+   <span>© <span data-year>2026</span> Acodax · Direct Axis Technology LLC, Dubai. Prices in AED, excluding VAT.</span>
+   <nav aria-label="Legal"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://www.facebook.com/people/Acodax-Technologies/61578203908048/" rel="noopener" aria-label="Facebook">Facebook</a><a href="https://www.instagram.com/acodax/" rel="noopener" aria-label="Instagram">Instagram</a></nav>
+  </div>
+ </div>
+</footer>
+<script src="../assets/js/site.js?v=4" defer></script>
+
+<script src="https://askagent.live/widget.js" data-bot-id="b_rpaSzVGD2K6w" async></script>
+</body>
+</html>

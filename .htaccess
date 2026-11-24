@@ -1,0 +1,34 @@
+# Acodax — Apache rules (ignored on nginx; mirror them in the server config there)
+ErrorDocument 404 /404.html
+Options -Indexes
+
+# Keep private folders out of reach
+RedirectMatch 404 ^/(\.backup-[^/]*|\.git|\.agents|\.claude|tools-src|chat_logs|knowledge)(/|$)
+<FilesMatch "^\.env|\.(md|lock|json\.bak|sh|ts|tsx)$">
+  Require all denied
+</FilesMatch>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/xml application/manifest+json
+</IfModule>
+
+# Browser caching (assets are cache-busted with ?v=)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+AddType application/manifest+json .webmanifest

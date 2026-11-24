@@ -6,7 +6,10 @@
   'use strict';
 
   // ── Constants ─────────────────────────────────────────────────
-  const ENDPOINT         = 'chatbot.php';
+  // Resolve chatbot.php next to this script so pages in subfolders (e.g. /blog/) still reach it
+  const ENDPOINT         = (function () {
+    try { return new URL('chatbot.php', document.currentScript.src).href; } catch (e) { return 'chatbot.php'; }
+  })();
   const SESSION_KEY      = 'acb_session';   // history + collected data
   const OPEN_KEY         = 'acb_open';      // window open/closed state
   const INACTIVITY_MS    = 2 * 60 * 1000;  // 2 min → ask "still there?"
@@ -86,13 +89,13 @@
     #acb-launcher {
       bottom:24px !important; left:24px !important;
       width:58px; height:58px; border-radius:50%;
-      background:linear-gradient(135deg,#1a5fa8,#2979b8);
-      box-shadow:0 4px 24px rgba(41,121,184,.6);
+      background:linear-gradient(135deg,#9a2223,#c0392b);
+      box-shadow:0 4px 24px rgba(154,34,35,.6);
       border:none; cursor:pointer;
       display:flex; align-items:center; justify-content:center;
       transition:transform .25s, box-shadow .25s;
     }
-    #acb-launcher:hover { transform:scale(1.1); box-shadow:0 8px 32px rgba(41,121,184,.7); }
+    #acb-launcher:hover { transform:scale(1.1); box-shadow:0 8px 32px rgba(154,34,35,.7); }
     #acb-launcher .ico-close  { display:none; }
     #acb-launcher.open .ico-robot { display:none; }
     #acb-launcher.open .ico-close { display:flex !important; }
@@ -110,7 +113,7 @@
     #acb-pulse {
       bottom:24px !important; left:24px !important;
       width:58px; height:58px; border-radius:50%;
-      background:rgba(79,168,232,.22);
+      background:rgba(239,83,80,.22);
       animation:acbRing 2.5s ease-out infinite; pointer-events:none;
     }
     @keyframes acbRing {
@@ -122,7 +125,7 @@
     #acb-window {
       bottom:94px !important; left:24px !important;
       width:360px; max-height:560px;
-      background:#071e38; border:1px solid rgba(79,168,232,.2);
+      background:#111113; border:1px solid rgba(239,83,80,.2);
       border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.6);
       display:flex; flex-direction:column; overflow:hidden;
       transform:translateY(16px) scale(.96); opacity:0; pointer-events:none;
@@ -135,13 +138,13 @@
 
     /* Header */
     #acb-head {
-      background:linear-gradient(135deg,#0c2945,#1a3a5c);
+      background:linear-gradient(135deg,#18181b,#26262a);
       padding:13px 16px; display:flex; align-items:center; gap:10px;
-      border-bottom:1px solid rgba(79,168,232,.14); flex-shrink:0;
+      border-bottom:1px solid rgba(239,83,80,.14); flex-shrink:0;
     }
     .acb-hav {
       width:36px; height:36px; border-radius:50%;
-      background:linear-gradient(135deg,#3a8fc7,#2979b8);
+      background:linear-gradient(135deg,#c0392b,#9a2223);
       display:flex; align-items:center; justify-content:center; flex-shrink:0;
     }
     .acb-hname { color:#fff; font-weight:700; font-size:.9rem; letter-spacing:-.01em; }
@@ -160,12 +163,12 @@
     /* Progress chips */
     #acb-chips {
       padding:7px 14px; display:flex; flex-wrap:wrap; gap:5px;
-      border-bottom:1px solid rgba(79,168,232,.08); flex-shrink:0;
+      border-bottom:1px solid rgba(239,83,80,.08); flex-shrink:0;
       background:rgba(255,255,255,.02);
     }
     .acb-chip {
       font-size:.62rem; font-weight:600; padding:2px 8px; border-radius:20px;
-      border:1px solid rgba(79,168,232,.18); color:rgba(255,255,255,.35);
+      border:1px solid rgba(239,83,80,.18); color:rgba(255,255,255,.35);
       letter-spacing:.02em; transition:all .3s;
     }
     .acb-chip.done { background:rgba(52,211,153,.1); border-color:rgba(52,211,153,.4); color:#34d399; }
@@ -177,7 +180,7 @@
       scroll-behavior:smooth; min-height:0;
     }
     #acb-msgs::-webkit-scrollbar { width:3px; }
-    #acb-msgs::-webkit-scrollbar-thumb { background:rgba(79,168,232,.2); border-radius:2px; }
+    #acb-msgs::-webkit-scrollbar-thumb { background:rgba(239,83,80,.2); border-radius:2px; }
 
     .acb-row { display:flex; align-items:flex-end; gap:7px; }
     .acb-row.animated { animation:acbIn .3s cubic-bezier(.34,1.5,.64,1) both; }
@@ -186,7 +189,7 @@
 
     .acb-sav {
       width:26px; height:26px; border-radius:50%;
-      background:linear-gradient(135deg,#3a8fc7,#2979b8);
+      background:linear-gradient(135deg,#c0392b,#9a2223);
       display:flex; align-items:center; justify-content:center; flex-shrink:0;
     }
     .acb-bub {
@@ -194,11 +197,11 @@
       font-size:.83rem; line-height:1.58; word-break:break-word;
     }
     .acb-bub.b {
-      background:rgba(255,255,255,.055); border:1px solid rgba(79,168,232,.15);
+      background:rgba(255,255,255,.055); border:1px solid rgba(239,83,80,.15);
       color:rgba(255,255,255,.9); border-radius:4px 16px 16px 16px;
     }
     .acb-bub.u {
-      background:linear-gradient(135deg,#1a5fa8,#2979b8);
+      background:linear-gradient(135deg,#9a2223,#c0392b);
       color:#fff; border-radius:16px 16px 4px 16px;
     }
 
@@ -206,10 +209,10 @@
     .acb-options { display:flex; flex-wrap:wrap; gap:5px; padding-left:33px; margin-top:2px; }
     .acb-opt {
       font-size:.75rem; font-weight:600; padding:4px 10px; border-radius:20px;
-      cursor:pointer; border:1px solid rgba(79,168,232,.35);
-      color:#4fa8e8; background:rgba(79,168,232,.06); transition:all .2s;
+      cursor:pointer; border:1px solid rgba(239,83,80,.35);
+      color:#f58a87; background:rgba(239,83,80,.06); transition:all .2s;
     }
-    .acb-opt:hover { background:rgba(79,168,232,.18); color:#fff; }
+    .acb-opt:hover { background:rgba(239,83,80,.18); color:#fff; }
     .acb-opt.yes { border-color:rgba(52,211,153,.5); color:#34d399; background:rgba(52,211,153,.06); }
     .acb-opt.yes:hover { background:rgba(52,211,153,.2); }
     .acb-opt.no  { border-color:rgba(239,68,68,.4); color:#f87171; background:rgba(239,68,68,.05); }
@@ -218,11 +221,11 @@
     /* Typing indicator */
     .acb-typing-row { display:flex; align-items:flex-end; gap:7px; }
     .acb-typing {
-      background:rgba(255,255,255,.055); border:1px solid rgba(79,168,232,.15);
+      background:rgba(255,255,255,.055); border:1px solid rgba(239,83,80,.15);
       border-radius:4px 16px 16px 16px; padding:10px 14px;
       display:flex; gap:4px; align-items:center;
     }
-    .acb-d { width:6px; height:6px; border-radius:50%; background:rgba(79,168,232,.65); animation:acbD 1.2s ease-in-out infinite; }
+    .acb-d { width:6px; height:6px; border-radius:50%; background:rgba(239,83,80,.65); animation:acbD 1.2s ease-in-out infinite; }
     .acb-d:nth-child(2){animation-delay:.2s} .acb-d:nth-child(3){animation-delay:.4s}
     @keyframes acbD { 0%,60%,100%{transform:scale(1);opacity:.35} 30%{transform:scale(1.3);opacity:1} }
 
@@ -236,20 +239,20 @@
 
     /* Input bar */
     #acb-bar {
-      padding:11px 13px; border-top:1px solid rgba(79,168,232,.1);
+      padding:11px 13px; border-top:1px solid rgba(239,83,80,.1);
       display:flex; align-items:center; gap:8px;
       background:rgba(0,0,0,.15); flex-shrink:0;
     }
     #acb-inp {
-      flex:1; background:rgba(255,255,255,.07); border:1px solid rgba(79,168,232,.22);
+      flex:1; background:rgba(255,255,255,.07); border:1px solid rgba(239,83,80,.22);
       border-radius:12px; padding:9px 13px; color:#fff; font-size:.84rem;
       outline:none; font-family:inherit; transition:border-color .2s;
     }
     #acb-inp::placeholder { color:rgba(255,255,255,.28); }
-    #acb-inp:focus { border-color:rgba(79,168,232,.55); }
+    #acb-inp:focus { border-color:rgba(239,83,80,.55); }
     #acb-btn {
       width:38px; height:38px; border-radius:11px; flex-shrink:0;
-      background:linear-gradient(135deg,#1a5fa8,#2979b8);
+      background:linear-gradient(135deg,#9a2223,#c0392b);
       border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
       transition:opacity .2s, transform .15s;
     }
@@ -593,9 +596,9 @@
   function rSvg(sz) {
     return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none">
       <rect x="3" y="8" width="18" height="13" rx="3" fill="white" opacity=".92"/>
-      <rect x="7" y="12" width="3" height="3" rx="1" fill="#1a5fa8"/>
-      <rect x="14" y="12" width="3" height="3" rx="1" fill="#1a5fa8"/>
-      <path d="M9 18h6" stroke="#1a5fa8" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="7" y="12" width="3" height="3" rx="1" fill="#9a2223"/>
+      <rect x="14" y="12" width="3" height="3" rx="1" fill="#9a2223"/>
+      <path d="M9 18h6" stroke="#9a2223" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M12 5v3" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
       <circle cx="12" cy="4.5" r="1.5" fill="white" opacity=".85"/>
     </svg>`;

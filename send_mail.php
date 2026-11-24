@@ -49,6 +49,7 @@ if ($formType === 'partner') {
         'Address'      => clean($_POST['address']      ?? ''),
         'Country'      => clean($_POST['country']      ?? ''),
         'Contact No'   => clean($_POST['contact_no']   ?? ''),
+        'Partner Type' => clean($_POST['partner_type'] ?? ''),
     ];
     $subject    = '🤝 New Partner Registration — ' . $fields['Company Name'];
     $replyEmail = $_POST['email'] ?? '';
@@ -58,7 +59,11 @@ if ($formType === 'partner') {
         'Company'   => clean($_POST['company']   ?? ''),
         'Email'     => clean($_POST['email']     ?? ''),
         'Phone'     => clean($_POST['phone']     ?? ''),
-        'Enquiry'   => clean($_POST['interest']  ?? ''),
+        'Country'   => clean($_POST['country']   ?? ''),
+        'Team Size' => clean($_POST['team_size'] ?? ''),
+        'Topic'     => clean($_POST['topic']     ?? ''),
+        // interest may arrive as interest[] (multi-select chips) or a single string
+        'Interests' => clean(is_array($_POST['interest'] ?? null) ? implode(', ', $_POST['interest']) : ($_POST['interest'] ?? '')),
         'Message'   => clean($_POST['message']   ?? ''),
     ];
     $subject    = '📩 New Contact Form — ' . $fields['Name'];

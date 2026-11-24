@@ -194,10 +194,34 @@ foreach ($messages as $m) {
     ];
 }
 
+$responseSchema = [
+    'type'       => 'OBJECT',
+    'properties' => [
+        'reply'                 => ['type' => 'STRING'],
+        'collected_data'        => [
+            'type'       => 'OBJECT',
+            'properties' => [
+                'company_name' => ['type' => 'STRING'],
+                'industry'     => ['type' => 'STRING'],
+                'email'        => ['type' => 'STRING'],
+                'software'     => ['type' => 'STRING'],
+            ]
+        ],
+        'show_industry_options' => ['type' => 'BOOLEAN'],
+        'completed'             => ['type' => 'BOOLEAN'],
+    ],
+    'required' => ['reply', 'collected_data', 'show_industry_options', 'completed']
+];
+
 $payload = [
     'system_instruction' => ['parts' => [['text' => $SYSTEM]]],
     'contents'           => $geminiMessages,
-    'generationConfig'   => ['maxOutputTokens' => 512, 'temperature' => 0.7]
+    'generationConfig'   => [
+        'maxOutputTokens'  => 512,
+        'temperature'      => 0.7,
+        'responseMimeType' => 'application/json',
+        'responseSchema'   => $responseSchema,
+    ]
 ];
 
 // ── Call Gemini ──────────────────────────────────────────────────

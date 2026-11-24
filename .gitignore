@@ -3,3 +3,12 @@
 node_modules/
 .env
 chat_logs/
+.backup-*/
+tools-src/node_modules/
+tools-src/*.tsbuildinfo
+
+# private / local tooling
+screenshots/
+.claude/
+.agents/
+skills-lock.json

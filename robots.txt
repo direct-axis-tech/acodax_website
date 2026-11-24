@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /train.php
+Disallow: /chatbot.php
+Disallow: /send_mail.php
+Disallow: /chat_logs/
+Disallow: /knowledge/
+Disallow: /data/
+Disallow: /.backup-2026-11-23/
+
+Sitemap: https://acodax.com/sitemap.xml
