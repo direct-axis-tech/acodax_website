@@ -3,7 +3,7 @@
  * Acodax Mail Handler
  * ─────────────────────────────────────────────────────────────
  * Handles form submissions from contact.html and partner.html.
- * Sends via SMTP (STARTTLS + AUTH LOGIN) using a minimal
+ * Sends via SMTP (STARTTLS + AUTH PLAIN or LOGIN) using a minimal
  * built-in client — no external libraries required.
  *
  * SETUP (.env next to this file, never committed):
@@ -162,10 +162,17 @@ function smtp_send_mail($host, $port, $username, $password, $fromEmail, $fromNam
         throw new Exception('TLS handshake with SMTP server failed');
     }
 
-    smtp_expect($socket, "EHLO {$localHost}", [250]);
-    smtp_expect($socket, 'AUTH LOGIN', [334]);
-    smtp_expect($socket, base64_encode($username), [334]);
-    smtp_expect($socket, base64_encode($password), [235]);
+    $ehlo = smtp_expect($socket, "EHLO {$localHost}", [250]);
+
+    // Use AUTH PLAIN when the server offers it (OCI Email Delivery supports only
+    // PLAIN; Gmail supports both), otherwise fall back to AUTH LOGIN.
+    if (preg_match('/^250[ -]AUTH[ =][^\r\n]*\bPLAIN\b/mi', $ehlo)) {
+        smtp_expect($socket, 'AUTH PLAIN ' . base64_encode("\0" . $username . "\0" . $password), [235]);
+    } else {
+        smtp_expect($socket, 'AUTH LOGIN', [334]);
+        smtp_expect($socket, base64_encode($username), [334]);
+        smtp_expect($socket, base64_encode($password), [235]);
+    }
 
     smtp_expect($socket, "MAIL FROM:<{$fromEmail}>", [250]);
     smtp_expect($socket, "RCPT TO:<{$toEmail}>", [250, 251]);
