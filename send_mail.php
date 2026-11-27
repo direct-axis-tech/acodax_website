@@ -3,23 +3,31 @@
  * Acodax Mail Handler
  * ─────────────────────────────────────────────────────────────
  * Handles form submissions from contact.html and partner.html.
- * Sends via Gmail SMTP (STARTTLS + AUTH LOGIN) using a minimal
+ * Sends via SMTP (STARTTLS + AUTH LOGIN) using a minimal
  * built-in client — no external libraries required.
  *
- * SETUP:
- *   Fill in GMAIL_USER and GMAIL_APP_KEY in .env (Gmail App Password,
- *   from https://myaccount.google.com/apppasswords)
+ * SETUP (.env next to this file, never committed):
+ *   Any SMTP server:  SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS,
+ *                     MAIL_FROM, MAIL_FROM_NAME (optional), MAIL_TO
+ *   Gmail (old setup, still works when SMTP_* are not set):
+ *                     GMAIL_USER and GMAIL_APP_KEY (Gmail App Password,
+ *                     from https://myaccount.google.com/apppasswords)
  * ─────────────────────────────────────────────────────────────
  */
 
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
 
-// Handle preflight
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST')    { echo json_encode(['success'=>false,'message'=>'Method not allowed']); exit; }
+// The forms post from this same site, so no cross-origin (CORS) access is granted.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo json_encode(['success'=>false,'message'=>'Method not allowed']); exit; }
+
+// Only accept submissions sent from this website's own pages.
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$siteHost = preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? ''));
+if ($origin !== '' && strcasecmp((string) parse_url($origin, PHP_URL_HOST), $siteHost) !== 0) {
+    http_response_code(403);
+    echo json_encode(['success'=>false,'message'=>'Forbidden']);
+    exit;
+}
 
 // ── Load .env ─────────────────────────────────────────────────
 $env = [];
@@ -32,8 +40,14 @@ if (file_exists($envFile)) {
     }
 }
 
-$gmailUser = $env['GMAIL_USER'] ?? '';
-$gmailPass = $env['GMAIL_APP_KEY'] ?? '';
+// SMTP_* settings win; without them the original Gmail settings are used unchanged.
+$useGmail  = ($env['SMTP_HOST'] ?? '') === '';
+$smtpHost  = $useGmail ? 'smtp.gmail.com' : $env['SMTP_HOST'];
+$smtpPort  = (int) ($env['SMTP_PORT'] ?? 587) ?: 587;
+$smtpUser  = $useGmail ? ($env['GMAIL_USER'] ?? '') : ($env['SMTP_USER'] ?? '');
+$smtpPass  = $useGmail ? str_replace(' ', '', $env['GMAIL_APP_KEY'] ?? '') : ($env['SMTP_PASS'] ?? '');
+$fromEmail = $env['MAIL_FROM'] ?? ($useGmail ? $smtpUser : '');
+$fromName  = $env['MAIL_FROM_NAME'] ?? 'Acodax Website';
 $recipient = $env['MAIL_TO'] ?? 'navas@directaxistech.com';
 
 // ── Sanitize helper ───────────────────────────────────────────
@@ -52,7 +66,6 @@ if ($formType === 'partner') {
         'Partner Type' => clean($_POST['partner_type'] ?? ''),
     ];
     $subject    = '🤝 New Partner Registration — ' . $fields['Company Name'];
-    $replyEmail = $_POST['email'] ?? '';
 } else {
     $fields = [
         'Name'      => clean($_POST['name']      ?? ''),
@@ -67,8 +80,11 @@ if ($formType === 'partner') {
         'Message'   => clean($_POST['message']   ?? ''),
     ];
     $subject    = '📩 New Contact Form — ' . $fields['Name'];
-    $replyEmail = $_POST['email'] ?? '';
 }
+
+// Reply-To goes into a mail header: only a single valid address, never raw input
+// (a line break in it would let a visitor add their own headers).
+$replyEmail = filter_var(trim((string) ($_POST['email'] ?? '')), FILTER_VALIDATE_EMAIL) ?: '';
 
 // ── Build HTML email ──────────────────────────────────────────
 $rows = '';
@@ -85,7 +101,7 @@ $bodyHtml = <<<HTML
 <body style="margin:0;padding:0;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">
   <div style="max-width:520px;margin:30px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)">
     <div style="background:linear-gradient(135deg,#0071e3,#a855f7);padding:24px 28px">
-      <img src="https://acodax.com/wp-content/uploads/2026/01/Acodax-logo-2.png" alt="Acodax" style="height:30px;margin-bottom:12px" onerror=""/>
+      <img src="https://acodax.com/assets/images/Acodax-logo-2.png" alt="Acodax" style="height:30px;margin-bottom:12px" onerror=""/>
       <h2 style="color:#fff;margin:0;font-size:1.2rem;font-weight:700">{$subject}</h2>
     </div>
     <div style="padding:24px 28px">
@@ -101,7 +117,7 @@ $bodyHtml = <<<HTML
 </html>
 HTML;
 
-// ── Send via Gmail SMTP (minimal built-in client, no dependencies) ──
+// ── Send via SMTP (minimal built-in client, no dependencies) ──
 $sent = false;
 $error = '';
 
@@ -149,7 +165,7 @@ function smtp_send_mail($host, $port, $username, $password, $fromEmail, $fromNam
     smtp_expect($socket, "EHLO {$localHost}", [250]);
     smtp_expect($socket, 'AUTH LOGIN', [334]);
     smtp_expect($socket, base64_encode($username), [334]);
-    smtp_expect($socket, base64_encode(str_replace(' ', '', $password)), [235]);
+    smtp_expect($socket, base64_encode($password), [235]);
 
     smtp_expect($socket, "MAIL FROM:<{$fromEmail}>", [250]);
     smtp_expect($socket, "RCPT TO:<{$toEmail}>", [250, 251]);
@@ -193,16 +209,16 @@ function smtp_send_mail($host, $port, $username, $password, $fromEmail, $fromNam
 }
 
 try {
-    if ($gmailUser === '' || $gmailPass === '') {
-        throw new Exception('GMAIL_USER / GMAIL_APP_KEY not configured in .env');
+    if ($smtpUser === '' || $smtpPass === '' || $fromEmail === '') {
+        throw new Exception('Mail settings missing in .env (SMTP_USER / SMTP_PASS / MAIL_FROM, or GMAIL_USER / GMAIL_APP_KEY)');
     }
     smtp_send_mail(
-        'smtp.gmail.com',
-        587,
-        $gmailUser,
-        $gmailPass,
-        $gmailUser,
-        'Acodax Website',
+        $smtpHost,
+        $smtpPort,
+        $smtpUser,
+        $smtpPass,
+        $fromEmail,
+        $fromName,
         $recipient,
         'Direct Axis Tech',
         $subject,
@@ -213,9 +229,11 @@ try {
     $sent = true;
 } catch (\Exception $e) {
     $error = $e->getMessage();
+    // Details go to the server's PHP error log only, never to the visitor.
+    error_log('acodax send_mail.php: ' . $error);
 }
 
 echo json_encode([
     'success' => $sent,
-    'message' => $sent ? 'Your message has been sent successfully!' : 'Failed to send: ' . $error,
+    'message' => $sent ? 'Your message has been sent successfully!' : 'Sorry, your message could not be sent. Please try again later or email us directly.',
 ]);
