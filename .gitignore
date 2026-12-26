@@ -12,3 +12,6 @@ screenshots/
 .claude/
 .agents/
 skills-lock.json
+
+# SEO audit output
+acodax.com-audit/

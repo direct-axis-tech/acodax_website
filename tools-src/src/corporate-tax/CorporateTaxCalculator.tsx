@@ -70,7 +70,7 @@ export function CorporateTaxCalculator() {
                 <div>
                   <p>
                     Revenue is AED 3,000,000 or less, so this business may elect <strong>Small Business Relief</strong> and be treated as
-                    having no taxable income, for tax periods ending on or before 31 December 2026.
+                    having no taxable income, for tax periods ending on or before 31 December 2029.
                   </p>
                   <div style={{ marginTop: 10 }}>
                     <Toggle label="Elect Small Business Relief" checked={electSbr} onChange={setElectSbr} />

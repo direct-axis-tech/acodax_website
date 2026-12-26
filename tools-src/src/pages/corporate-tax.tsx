@@ -27,7 +27,7 @@ mountTool({
       <h3>Small Business Relief</h3>
       <p>
         If revenue is AED 3,000,000 or less in the tax period (and in every earlier period), a resident business can elect Small
-        Business Relief for tax periods ending on or before 31 December 2026. It is then treated as having no taxable income, but it
+        Business Relief for tax periods ending on or before 31 December 2029 (extended from 2026 by Ministerial Decision No. 131 of 2026). It is then treated as having no taxable income, but it
         must still register and file a Corporate Tax return.
       </p>
     </>

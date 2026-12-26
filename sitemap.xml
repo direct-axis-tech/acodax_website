@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://acodax.com/</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://acodax.com/modules.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/aira.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/pricing.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/features.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://acodax.com/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://acodax.com/modules.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/aira.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/pricing.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/features.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acodax.com/security.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://acodax.com/erp-for-general-business.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/erp-for-general-business.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://acodax.com/erp-for-manufacturing.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/erp-for-construction-company.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/erp-for-contracting.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/erp-for-fitout-company.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://acodax.com/erp-for-auto-spare-parts.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/erp-for-construction-company.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/erp-for-contracting.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/erp-for-fitout-company.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://acodax.com/erp-for-auto-spare-parts.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://acodax.com/tools/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acodax.com/tools/invoice-generator/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://acodax.com/tools/quotation-generator/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -23,17 +23,17 @@
   <url><loc>https://acodax.com/tools/corporate-tax-calculator/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://acodax.com/contact.html</loc><lastmod>2026-11-23</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acodax.com/partner.html</loc><lastmod>2026-11-23</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://acodax.com/blog.html</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://acodax.com/blog.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://acodax.com/privacy-policy.html</loc><lastmod>2026-11-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://acodax.com/terms.html</loc><lastmod>2026-11-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://acodax.com/blog/transform-purchase-invoice-entry-with-acodax-smart-invoice-entry.html</loc><lastmod>2026-06-10</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/smart-invoice-entry.webp</image:loc></image:image></url>
   <url><loc>https://acodax.com/blog/common-erp-implementation-mistakes-and-how-to-avoid-the.html</loc><lastmod>2026-01-24</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/erp-mistakes.webp</image:loc></image:image></url>
   <url><loc>https://acodax.com/blog/why-smes-in-uae-are-moving-to-cloud-erp-systems.html</loc><lastmod>2026-01-24</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/cloud-erp-sme.webp</image:loc></image:image></url>
   <url><loc>https://acodax.com/blog/how-erp-helps-trading-businesses-manage-inventory.html</loc><lastmod>2026-01-24</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/inventory-warehouse.webp</image:loc></image:image></url>
-  <url><loc>https://acodax.com/blog/e-invoicing-in-the-uae-everything-businesses-need-to-kn.html</loc><lastmod>2026-01-20</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/e-invoicing.webp</image:loc></image:image></url>
-  <url><loc>https://acodax.com/blog/intercompany-transactions-meaning-examples-erp-best-pra.html</loc><lastmod>2025-12-16</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/intercompany-finance.webp</image:loc></image:image></url>
-  <url><loc>https://acodax.com/blog/why-your-business-needs-erp-software-in-2025.html</loc><lastmod>2025-10-27</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/erp-software.webp</image:loc></image:image></url>
-  <url><loc>https://acodax.com/blog/making-payments-easy-why-integrating-a-payment-gateway.html</loc><lastmod>2025-10-17</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/payment-gateway.webp</image:loc></image:image></url>
+  <url><loc>https://acodax.com/blog/e-invoicing-in-the-uae-everything-businesses-need-to-kn.html</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/e-invoicing.webp</image:loc></image:image></url>
+  <url><loc>https://acodax.com/blog/intercompany-transactions-meaning-examples-erp-best-pra.html</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/intercompany-finance.webp</image:loc></image:image></url>
+  <url><loc>https://acodax.com/blog/why-your-business-needs-erp-software-in-2025.html</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/erp-software.webp</image:loc></image:image></url>
+  <url><loc>https://acodax.com/blog/making-payments-easy-why-integrating-a-payment-gateway.html</loc><lastmod>2026-12-26</lastmod><changefreq>yearly</changefreq><priority>0.6</priority><image:image><image:loc>https://acodax.com/assets/images/web/payment-gateway.webp</image:loc></image:image></url>
   <url>
     <loc>https://acodax.com/erp-software-dubai.html</loc>
     <lastmod>2026-11-23</lastmod>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://acodax.com/erp-software-ajman.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://acodax.com/assets/images/photos/pos-counter.webp</image:loc></image:image>
