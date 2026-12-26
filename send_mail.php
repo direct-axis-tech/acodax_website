@@ -50,6 +50,81 @@ $fromEmail = $env['MAIL_FROM'] ?? ($useGmail ? $smtpUser : '');
 $fromName  = $env['MAIL_FROM_NAME'] ?? 'Acodax Website';
 $recipient = $env['MAIL_TO'] ?? 'navas@directaxistech.com';
 
+// ── Anti-spam ─────────────────────────────────────────────────
+function reject($message) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => $message]);
+    exit;
+}
+
+// 1. Honeypot — hidden "website" field that humans never see. Bots fill it.
+//    Answer with a fake success so the bot does not learn what tripped it.
+if (trim($_POST['website'] ?? '') !== '') {
+    echo json_encode(['success' => true, 'message' => 'Your message has been sent successfully!']);
+    exit;
+}
+
+// 2. Timing — the page stamps the load time; nobody fills a form in under 3 seconds.
+$formTs = (int) ($_POST['form_ts'] ?? 0);
+if ($formTs > 0 && (round(microtime(true) * 1000) - $formTs) < 3000) {
+    reject('Please take a moment and try again.');
+}
+
+// 3. Cloudflare Turnstile — token from the widget is verified with Cloudflare.
+//    Secret lives in .env as TURNSTILE_SECRET_KEY; fails closed when missing.
+$turnstileSecret = $env['TURNSTILE_SECRET_KEY'] ?? '';
+$turnstileToken  = $_POST['cf-turnstile-response'] ?? '';
+$host            = $_SERVER['HTTP_HOST'] ?? '';
+$isLocalHost     = (bool) preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $host);
+
+if ($turnstileSecret === '') {
+    reject('Spam protection is not configured on the server (TURNSTILE_SECRET_KEY missing).');
+}
+// Cloudflare's published test secrets start with 1x/2x/3x and accept anything — never allow them live.
+if (!$isLocalHost && preg_match('/^[123]x0+AA$/', $turnstileSecret)) {
+    reject('Spam protection is still using Cloudflare TEST keys. Set real Turnstile keys.');
+}
+if ($turnstileToken === '') {
+    reject('Please complete the verification check first.');
+}
+
+function turnstile_verify($secret, $token, $ip) {
+    $url     = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+    $payload = http_build_query(['secret' => $secret, 'response' => $token, 'remoteip' => $ip]);
+    $raw = false;
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => $payload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 10,
+        ]);
+        $raw = curl_exec($ch);
+    }
+    if ($raw === false) {
+        $ctx = stream_context_create(['http' => [
+            'method'  => 'POST',
+            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+            'content' => $payload,
+            'timeout' => 10,
+        ]]);
+        $raw = @file_get_contents($url, false, $ctx);
+    }
+    if ($raw === false) return false;
+    $data = json_decode($raw, true);
+    return !empty($data['success']);
+}
+
+if (!turnstile_verify($turnstileSecret, $turnstileToken, $_SERVER['REMOTE_ADDR'] ?? '')) {
+    reject('Verification failed. Please try again.');
+}
+
+// 4. Basic sanity — a real enquiry has a valid email address.
+if (!filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL)) {
+    reject('Please enter a valid email address.');
+}
+
 // ── Sanitize helper ───────────────────────────────────────────
 function clean($v) { return htmlspecialchars(strip_tags(trim($v ?? ''))); }
 

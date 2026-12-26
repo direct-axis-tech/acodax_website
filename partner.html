@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>ERP Partner &amp; Reseller Program UAE | Acodax</title>
-<meta name="description" content="Join the Acodax partner program. ERP resellers, IT consultants, accounting firms and implementation partners across the UAE and GCC earn recurring commission."/>
+<meta name="description" content="Join the Acodax partner program. ERP resellers, IT consultants, accounting firms and implementation partners in the UAE and GCC earn recurring commission."/>
 <meta name="robots" content="index, follow, max-image-preview:large"/>
 <link rel="canonical" href="https://acodax.com/partner.html"/>
 <link rel="alternate" hreflang="en" href="https://acodax.com/partner.html"/>
@@ -19,13 +19,13 @@
 <meta property="og:locale" content="en_AE"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="ERP Partner &amp; Reseller Program UAE | Acodax"/>
-<meta property="og:description" content="Join the Acodax partner program. ERP resellers, IT consultants, accounting firms and implementation partners across the UAE and GCC earn recurring commission."/>
+<meta property="og:description" content="Join the Acodax partner program. ERP resellers, IT consultants, accounting firms and implementation partners in the UAE and GCC earn recurring commission."/>
 <meta property="og:url" content="https://acodax.com/partner.html"/>
 <meta property="og:image" content="https://acodax.com/assets/images/og-image.jpg"/>
 <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="ERP Partner &amp; Reseller Program UAE | Acodax"/>
-<meta name="twitter:description" content="Join the Acodax partner program. ERP resellers, IT consultants, accounting firms and implementation partners across the UAE and GCC earn recurring commission."/>
+<meta name="twitter:description" content="Join the Acodax partner program. ERP resellers, IT consultants, accounting firms and implementation partners in the UAE and GCC earn recurring commission."/>
 <meta name="twitter:image" content="https://acodax.com/assets/images/og-image.jpg"/>
 <script>try{var t=localStorage.getItem('acx-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet"/>
@@ -38,6 +38,8 @@
 .cmp-plans td.no{color:var(--text-3)}
 .contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
 @media (max-width:960px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.cf-turnstile{min-height:65px}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow)}
 @media (max-width:640px){.form-card{padding:20px}}
 .info-list{list-style:none;display:grid;gap:14px;margin-top:2rem}
@@ -204,7 +206,7 @@ ol.crumbs,ol.mini-steps{padding:0}
     <span class="eyebrow"><span class="dot"></span>How it works</span>
     <h2>What happens next?</h2>
     <ol class="mini-steps">
-     <li><div><b>Application review</b><span>Our team reviews your application within 24 hours.</span></div></li>
+     <li><div><b>Application review</b><span>Our team reviews your application within 1 business day.</span></div></li>
      <li><div><b>Introductory call</b><span>A 30-minute onboarding session.</span></div></li>
      <li><div><b>Portal access granted</b><span>Training, demo environment and resources.</span></div></li>
      <li><div><b>Start earning</b><span>Refer and earn from day one.</span></div></li>
@@ -216,7 +218,7 @@ ol.crumbs,ol.mini-steps{padding:0}
    </div>
    <div class="form-card">
     <h2 style="font-size:1.4rem">Partner registration</h2>
-    <p class="muted small mt-1 mb-4">Fill in your details and our team will be in touch within 24 hours.</p>
+    <p class="muted small mt-1 mb-4">Fill in your details and our team will be in touch within 1 business day.</p>
     <form class="form" id="partnerForm" action="send_mail.php" method="post" data-mail data-ok="partnerOk" data-err="partnerErr">
      <input type="hidden" name="form_type" value="partner"/>
      <div class="field"><label for="p-company">Company name <span class="req">*</span></label><input class="input" id="p-company" name="company_name" type="text" placeholder="Al Mansoori Trading LLC" autocomplete="organization" required/></div>
@@ -227,10 +229,13 @@ ol.crumbs,ol.mini-steps{padding:0}
       <div class="field"><label for="p-phone">Contact number <span class="req">*</span></label><input class="input" id="p-phone" name="contact_no" type="tel" placeholder="+971 50 123 4567" autocomplete="tel" required/></div>
      </div>
      <div class="field"><label for="p-type">Partner type</label><select class="input" id="p-type" name="partner_type"><option value="">Select…</option><option>IT Reseller</option><option>ERP Implementation Partner</option><option>Accounting Firm</option><option>Business Consultant</option><option>System Integrator</option><option>Technology Distributor</option></select></div>
+     <div class="hp" aria-hidden="true"><label for="p-website">Website</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
+     <input type="hidden" name="form_ts" value=""/>
+     <div class="field"><div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div></div>
      <button class="btn btn-primary btn-lg" type="submit">Submit application <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
      <p class="small muted mb-0">By submitting you agree to our <a class="link" href="privacy-policy.html">Privacy Policy</a>. We respond within 1 business day.</p>
     </form>
-    <div class="notice" id="partnerOk" role="status"><span class="ico ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Application received</h3><p class="muted mb-0">Thank you for your interest in becoming an Acodax partner. Our team will review your application and reach out within 1–2 business days.</p></div>
+    <div class="notice" id="partnerOk" role="status"><span class="ico ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Application received</h3><p class="muted mb-0">Thank you for your interest in becoming an Acodax partner. Our team will review your application and reach out within 1 business day.</p></div>
     <div class="notice err" id="partnerErr" role="alert"><p class="mb-0"><b>We could not send your message.</b> <span data-msg></span> Please try again, or email <a class="link" href="mailto:info@acodax.com">info@acodax.com</a> or call <a class="link" href="tel:+971588264083">+971 58 826 4083</a>.</p></div>
    </div>
   </div>
@@ -278,12 +283,25 @@ ol.crumbs,ol.mini-steps{padding:0}
 <script src="assets/js/site.js?v=4" defer></script>
 <script>
 (function(){
+  // Cloudflare Turnstile — rendered explicitly so it follows the site theme
+  window.acxTurnstileInit=function(){
+    var theme=document.documentElement.getAttribute('data-theme');
+    if(!theme){try{theme=localStorage.getItem('acx-theme');}catch(_){}}
+    if(!theme){theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+    document.querySelectorAll('.cf-turnstile').forEach(function(el){
+      turnstile.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:theme==='dark'?'dark':'light'});
+    });
+  };
   document.querySelectorAll('form[data-mail]').forEach(function(form){
     var ok=document.getElementById(form.getAttribute('data-ok'));
     var err=document.getElementById(form.getAttribute('data-err'));
+    var ts=form.querySelector('input[name="form_ts"]');if(ts)ts.value=Date.now();
+    function fail(msg){if(err){err.querySelector('[data-msg]').textContent=msg;err.classList.add('show');}}
     form.addEventListener('submit',async function(e){
       e.preventDefault();
       if(err){err.classList.remove('show');}
+      var tok=form.querySelector('[name="cf-turnstile-response"]');
+      if(!tok||!tok.value){fail('Please complete the verification check first.');return;}
       var btn=form.querySelector('button[type="submit"]'),orig=btn.innerHTML;
       btn.disabled=true;btn.textContent='Sending…';
       try{
@@ -292,8 +310,10 @@ ol.crumbs,ol.mini-steps{padding:0}
         if(json.success){form.hidden=true;ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'center'});return;}
         throw new Error(json.message||'');
       }catch(x){
-        if(err){err.querySelector('[data-msg]').textContent=(x&&x.message)?x.message:'Something went wrong.';err.classList.add('show');}
+        fail((x&&x.message)?x.message:'Something went wrong.');
         btn.disabled=false;btn.innerHTML=orig;
+        // Turnstile tokens are single-use: get a fresh one for the retry
+        if(window.turnstile){try{turnstile.reset(form.querySelector('.cf-turnstile'));}catch(_){}}
       }
     });
   });
@@ -303,6 +323,7 @@ ol.crumbs,ol.mini-steps{padding:0}
     var h=document.getElementById('form-title');if(h&&topic==='enterprise')h.textContent='Talk to us about Enterprise';}
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=acxTurnstileInit" async defer></script>
 <script src="https://askagent.live/widget.js" data-bot-id="b_rpaSzVGD2K6w" async></script>
 </body>
 </html>

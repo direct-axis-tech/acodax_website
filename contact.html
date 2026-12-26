@@ -38,6 +38,8 @@
 .cmp-plans td.no{color:var(--text-3)}
 .contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
 @media (max-width:960px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.cf-turnstile{min-height:65px}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow)}
 @media (max-width:640px){.form-card{padding:20px}}
 .info-list{list-style:none;display:grid;gap:14px;margin-top:2rem}
@@ -109,10 +111,7 @@ ol.crumbs,ol.mini-steps{padding:0}
    "inLanguage": "en"
   },
   {
-   "@type": [
-    "LocalBusiness",
-    "ProfessionalService"
-   ],
+   "@type": "LocalBusiness",
    "@id": "https://acodax.com/#dubai-office",
    "name": "Acodax",
    "url": "https://acodax.com/",
@@ -260,7 +259,7 @@ ol.crumbs,ol.mini-steps{padding:0}
   <div class="contact-grid">
    <div>
     <span class="eyebrow"><span class="dot"></span>Contact sales</span>
-    <h1>Talk to sales</h1>
+    <h1>Book an ERP demo</h1>
     <p class="lead mt-2">Tell us about your company and we will get back to you within one business day.</p>
     <ul class="ticks"><li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>A walkthrough tailored to your industry</span></li><li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Help migrating from your current system</span></li><li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Enterprise pricing, pilots and own-domain setup</span></li></ul>
     <h2 style="font-size:1.2rem;margin-top:2.5rem">What happens next</h2>
@@ -296,6 +295,9 @@ ol.crumbs,ol.mini-steps{padding:0}
      </div>
      <fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-size:.87rem;font-weight:600;margin-bottom:.5rem">Interested in <small class="muted" style="font-weight:400">(optional)</small></legend><div class="chips"><label><input type="checkbox" name="interest[]" value="Finance &amp; Accounting"/>Finance & Accounting</label><label><input type="checkbox" name="interest[]" value="Sales"/>Sales</label><label><input type="checkbox" name="interest[]" value="Purchase"/>Purchase</label><label><input type="checkbox" name="interest[]" value="Inventory"/>Inventory</label><label><input type="checkbox" name="interest[]" value="Automation"/>Automation</label><label><input type="checkbox" name="interest[]" value="CRM"/>CRM</label><label><input type="checkbox" name="interest[]" value="E-Invoicing"/>E-Invoicing</label><label><input type="checkbox" name="interest[]" value="HR &amp; Payroll"/>HR & Payroll</label><label><input type="checkbox" name="interest[]" value="Project Tracker"/>Project Tracker</label><label><input type="checkbox" name="interest[]" value="Manufacturing"/>Manufacturing</label><label><input type="checkbox" name="interest[]" value="Property Management"/>Property Management</label><label><input type="checkbox" name="interest[]" value="Garage"/>Garage</label><label><input type="checkbox" name="interest[]" value="Facility Management"/>Facility Management</label><label><input type="checkbox" name="interest[]" value="Workers Management"/>Workers Management</label><label><input type="checkbox" name="interest[]" value="Point of Sale"/>Point of Sale</label><label><input type="checkbox" name="interest[]" value="Fixed Assets"/>Fixed Assets</label><label><input type="checkbox" name="interest[]" value="Risk Analysis"/>Risk Analysis</label><label><input type="checkbox" name="interest[]" value="Collection Co-Pilot"/>Collection Co-Pilot</label><label><input type="checkbox" name="interest[]" value="Business Intelligence"/>Business Intelligence</label></div></fieldset>
      <div class="field"><label for="message">Anything else? <small>(optional)</small></label><textarea class="input" id="message" name="message" rows="4" placeholder="Current system, number of branches, go-live date…"></textarea></div>
+     <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
+     <input type="hidden" name="form_ts" value=""/>
+     <div class="field"><div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div></div>
      <button class="btn btn-primary btn-lg" type="submit">Send <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
      <p class="small muted mb-0">By submitting you agree to our <a class="link" href="privacy-policy.html">Privacy Policy</a>.</p>
     </form>
@@ -345,12 +347,25 @@ ol.crumbs,ol.mini-steps{padding:0}
 <script src="assets/js/site.js?v=4" defer></script>
 <script>
 (function(){
+  // Cloudflare Turnstile — rendered explicitly so it follows the site theme
+  window.acxTurnstileInit=function(){
+    var theme=document.documentElement.getAttribute('data-theme');
+    if(!theme){try{theme=localStorage.getItem('acx-theme');}catch(_){}}
+    if(!theme){theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+    document.querySelectorAll('.cf-turnstile').forEach(function(el){
+      turnstile.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:theme==='dark'?'dark':'light'});
+    });
+  };
   document.querySelectorAll('form[data-mail]').forEach(function(form){
     var ok=document.getElementById(form.getAttribute('data-ok'));
     var err=document.getElementById(form.getAttribute('data-err'));
+    var ts=form.querySelector('input[name="form_ts"]');if(ts)ts.value=Date.now();
+    function fail(msg){if(err){err.querySelector('[data-msg]').textContent=msg;err.classList.add('show');}}
     form.addEventListener('submit',async function(e){
       e.preventDefault();
       if(err){err.classList.remove('show');}
+      var tok=form.querySelector('[name="cf-turnstile-response"]');
+      if(!tok||!tok.value){fail('Please complete the verification check first.');return;}
       var btn=form.querySelector('button[type="submit"]'),orig=btn.innerHTML;
       btn.disabled=true;btn.textContent='Sending…';
       try{
@@ -359,8 +374,10 @@ ol.crumbs,ol.mini-steps{padding:0}
         if(json.success){form.hidden=true;ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'center'});return;}
         throw new Error(json.message||'');
       }catch(x){
-        if(err){err.querySelector('[data-msg]').textContent=(x&&x.message)?x.message:'Something went wrong.';err.classList.add('show');}
+        fail((x&&x.message)?x.message:'Something went wrong.');
         btn.disabled=false;btn.innerHTML=orig;
+        // Turnstile tokens are single-use: get a fresh one for the retry
+        if(window.turnstile){try{turnstile.reset(form.querySelector('.cf-turnstile'));}catch(_){}}
       }
     });
   });
@@ -370,6 +387,7 @@ ol.crumbs,ol.mini-steps{padding:0}
     var h=document.getElementById('form-title');if(h&&topic==='enterprise')h.textContent='Talk to us about Enterprise';}
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=acxTurnstileInit" async defer></script>
 <script src="https://askagent.live/widget.js" data-bot-id="b_rpaSzVGD2K6w" async></script>
 </body>
 </html>
